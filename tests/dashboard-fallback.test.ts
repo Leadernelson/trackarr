@@ -16,6 +16,7 @@ vi.mock('../server/utils/settings', () => ({
   getAppearance: async () => ({ home: {} }),
   getBonusSettings: async () => ({ enabled: false }),
   getWelcomeMessage: async () => '',
+  isShoutboxEnabled: async () => false,
 }));
 vi.mock('../server/utils/homePosters', () => ({
   homePosters: async () => { throw new Error('poster query unavailable'); },
