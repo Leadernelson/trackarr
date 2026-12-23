@@ -45,6 +45,7 @@ const labels: Record<HomeBlock,[string,string]> = {
   categories:['admin.nav.categories.label','folders'], mosaic:['admin.layout.mosaic','squares-four'],
   discovery:['admin.layout.discovery','compass'], uhd:['4K','monitor'], popular:['admin.layout.popular','trend-up'],
   rescue:['admin.layout.rescue','lifebuoy'],
+  shoutbox:['shoutbox.title','chat-teardrop-dots'],
 };
 function label(id: HomeBlock) { return id === 'uhd' ? '4K' : t(labels[id][0]); }
 const rows = computed(() => homeSections(home.value));

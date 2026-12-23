@@ -261,7 +261,7 @@ export const homeSelectionSchema = z.object({
 });
 export type HomeSelection = z.infer<typeof homeSelectionSchema>;
 export const HOME_BLOCKS = ['hero', 'account', 'shelf', 'downloads', 'comments', 'welcome', 'latest', 'bounties', 'forum',
-  'categories', 'mosaic', 'discovery', 'uhd', 'popular', 'rescue'] as const;
+  'categories', 'mosaic', 'discovery', 'uhd', 'popular', 'rescue', 'shoutbox'] as const;
 export type HomeBlock = typeof HOME_BLOCKS[number];
 export const homeSchema = homeSelectionSchema.extend({
   sections: z.array(z.object({
@@ -291,7 +291,7 @@ export type HomeSettings = z.infer<typeof homeSchema>;
 
 // Older installations only stored three hide switches. New blocks are opt-in.
 export function homeSections(home: HomeSettings): NonNullable<HomeSettings['sections']> {
-  const hidden = new Set<HomeBlock>(['categories', 'mosaic', 'discovery', 'uhd', 'popular', 'rescue']);
+  const hidden = new Set<HomeBlock>(['categories', 'mosaic', 'discovery', 'uhd', 'popular', 'rescue', 'shoutbox']);
   if (home.hideRankings) { hidden.add('downloads'); hidden.add('comments'); }
   if (home.hideAccount) hidden.add('account');
   if (home.hideShelf) hidden.add('shelf');

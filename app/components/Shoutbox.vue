@@ -1,5 +1,5 @@
 <template>
-  <section class="chat" :aria-label="t('shoutbox.title')">
+  <section class="chat" :class="{ compact }" :aria-label="t('shoutbox.title')">
     <aside class="rooms card">
       <h1 class="flex items-center gap-2 font-semibold text-xl">
         <Icon name="ph:chats-circle-duotone" class="text-free text-2xl" />
@@ -181,6 +181,9 @@
 
 <script setup lang="ts">
 import { createPollSchedule } from '~/utils/polling';
+
+const props = withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
+const { compact } = toRefs(props);
 
 interface Channel {
   id: string;
@@ -513,6 +516,10 @@ onUnmounted(() => {
 .staff-mark { display:inline-flex; align-items:center; gap:4px; background:color-mix(in srgb,var(--staff) 12%,transparent); border-radius:5px; font-size:11px; padding:2px 6px }
 .staff-mark .iconify { font-size:13px }
 .chat { display:grid; grid-template-columns:clamp(210px,19vw,286px) minmax(0,1fr); gap:18px; height:calc(100dvh - 8rem); min-height:26rem }
+.chat.compact { grid-template-columns:clamp(150px,18%,220px) minmax(0,1fr); gap:10px; height:34rem; min-height:24rem }
+.chat.compact .rooms h1 { display:none }
+.chat.compact .conversation header { padding:10px 14px }
+.chat.compact .feed { padding:8px }
 .rooms,.conversation { min-height:0; display:flex; flex-direction:column; overflow:hidden }
 .rooms { padding:14px; gap:8px }
 .rooms h1 { padding:8px 8px 20px; letter-spacing:-.03em }
@@ -539,6 +546,7 @@ onUnmounted(() => {
 }
 @media (max-width:767px) {
   .chat { display:flex; flex-direction:column; gap:10px; height:calc(100dvh - 6.5rem); min-height:20rem }
+  .chat.compact { display:flex; flex-direction:column; height:34rem; min-height:24rem }
   .rooms { padding:6px; flex:none }
   .rooms h1,.rooms h2,.room .text-xs { display:none }
   .rooms nav { flex-direction:row }

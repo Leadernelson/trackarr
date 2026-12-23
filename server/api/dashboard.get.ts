@@ -5,7 +5,7 @@ import { getStatsMany, type TorrentStats } from '../redis/cache';
 import { getUserActivity } from '../redis/userActivity';
 import { sanitizeRichText } from '../utils/sanitize';
 import { homePosters } from '../utils/homePosters';
-import { getAppearance, getBonusSettings, getWelcomeMessage } from '../utils/settings';
+import { getAppearance, getBonusSettings, getWelcomeMessage, isShoutboxEnabled } from '../utils/settings';
 
 // Only the statement templates are shared. Bind the member on every call
 // and read the current catalogue and moderation state on every render.
@@ -49,7 +49,7 @@ export default defineEventHandler(event => readDashboard(event, getQuery(event).
 export async function readDashboard(event: H3Event, includePosters: boolean) {
   const { user } = await requireAuthSession(event);
 
-  const [[account], activity, bonus, welcome, latest, bounties, topics, posters] =
+  const [[account], activity, bonus, welcome, latest, bounties, topics, posters, shoutboxEnabled] =
     await Promise.all([
       accountQuery.execute({ userId: user.id }),
       getUserActivity(user.id).catch(() => ({ seeding: 0, leeching: 0 })),
@@ -62,6 +62,7 @@ export async function readDashboard(event: H3Event, includePosters: boolean) {
       includePosters
         ? getAppearance().then(({ home }) => homePosters(home)).catch(() => undefined)
         : undefined,
+      isShoutboxEnabled(),
     ]);
 
   // Without Redis the page still renders, with empty swarm counts
@@ -71,6 +72,7 @@ export async function readDashboard(event: H3Event, includePosters: boolean) {
 
   return {
     posters,
+    shoutboxEnabled,
     account: {
       uploaded: account?.uploaded ?? 0,
       downloaded: account?.downloaded ?? 0,

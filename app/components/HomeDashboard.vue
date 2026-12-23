@@ -7,6 +7,9 @@
           <HomeAccount modern :account="account" :greeting="greeting" />
         </HomeShowcase>
         <HomeRankings v-else-if="block.id==='downloads'||block.id==='comments'" :rankings="data?.posters?.rankings" :kind="block.id" :panorama="block.panorama" :design="home.design" />
+        <section v-else-if="block.id==='shoutbox' && data?.shoutboxEnabled" class="card overflow-hidden home-shoutbox">
+          <Shoutbox compact />
+        </section>
         <HomeCollections v-else-if="block.id==='mosaic'||block.id==='discovery'||block.id==='uhd'||block.id==='shelf'"
           :posters="data?.posters?.latest" :class="{edge:block.id==='shelf'}" :kind="block.id" :home="home" />
         <HomeCategories v-else-if="block.id==='categories'" />
@@ -124,6 +127,7 @@ import { homeSections, type HomeSettings } from '~~/shared/utils/appearance';
 
 interface Dashboard {
   posters?: HomePosters;
+  shoutboxEnabled?: boolean;
   account: DashboardAccount;
   welcomeMessage: string | null;
   latest: {

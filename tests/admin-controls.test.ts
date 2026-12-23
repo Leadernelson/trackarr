@@ -21,6 +21,11 @@ describe('home composition', () => {
     const rows = homeSections({...home, hideRankings:true, hideAccount:true});
     expect(rows.filter(row=>row.visible).map(row=>row.id)).toEqual(['hero','shelf','welcome','latest','bounties','forum']);
   });
+  it('allows the shoutbox as an opt-in home block', () => {
+    const sections = [{id:'shoutbox',visible:true},{id:'hero',visible:true}];
+    const saved = homeSchema.parse({...home,sections});
+    expect(homeSections(saved).filter(row=>row.visible).map(row=>row.id)).toContain('shoutbox');
+  });
   it('retains the chosen order and hides any omitted blocks', () => {
     const sections = [{id:'comments',visible:true,panorama:false},{id:'hero',visible:true}];
     const saved = homeSchema.parse({...home,sections});
